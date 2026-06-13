@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Transaction - Finance Tracker</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <i class="fas fa-wallet"></i>
+          <h2>Finance Tracker</h2>
+        </div>
+        <button class="sidebar-toggle" id="sidebarToggle">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <a href="/dashboard" class="nav-item">
+          <i class="fas fa-home"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="/transactions" class="nav-item">
+          <i class="fas fa-exchange-alt"></i>
+          <span>Transactions</span>
+        </a>
+        <a href="/add-transaction" class="nav-item active">
+          <i class="fas fa-plus-circle"></i>
+          <span>Add Transaction</span>
+        </a>
+        <a href="/profile" class="nav-item">
+          <i class="fas fa-user"></i>
+          <span>Profile</span>
+        </a>
+        <a href="/settings" class="nav-item">
+          <i class="fas fa-cog"></i>
+          <span>Settings</span>
+        </a>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <button class="btn btn-outline" id="logoutBtn">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+    
+    <main class="main-content">
+      <header class="top-bar">
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <i class="fas fa-bars"></i>
+        </button>
+        <h1>Add Transaction</h1>
+        <div class="user-info">
+          <span id="userName">User</span>
+          <div class="avatar">
+            <i class="fas fa-user"></i>
+          </div>
+        </div>
+      </header>
+      
+      <div class="content">
+        <div class="add-transaction-layout">
+          <div class="form-section">
+            <div class="card">
+              <h3>Transaction Type</h3>
+              <div class="type-cards">
+                <div class="type-card active" data-type="income">
+                  <i class="fas fa-arrow-down"></i>
+                  <h4>Income</h4>
+                  <p>Money received</p>
+                </div>
+                <div class="type-card" data-type="expense">
+                  <i class="fas fa-arrow-up"></i>
+                  <h4>Expense</h4>
+                  <p>Money spent</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="card">
+              <h3>Transaction Details</h3>
+              <form id="transactionForm">
+                <input type="hidden" id="transactionType" value="income">
+                
+                <div class="form-group">
+                  <label for="description">
+                    <i class="fas fa-file-alt"></i>
+                    Description
+                  </label>
+                  <input type="text" id="description" required placeholder="Enter description">
+                </div>
+                
+                <div class="form-group">
+                  <label for="amount">
+                    <i class="fas fa-dollar-sign"></i>
+                    Amount
+                  </label>
+                  <input type="number" id="amount" step="0.01" required placeholder="0.00">
+                </div>
+                
+                <div class="form-group">
+                  <label for="category">
+                    <i class="fas fa-tag"></i>
+                    Category
+                  </label>
+                  <select id="category" required>
+                    <option value="">Select category</option>
+                  </select>
+                </div>
+                
+                <div class="form-group">
+                  <label for="date">
+                    <i class="fas fa-calendar"></i>
+                    Date
+                  </label>
+                  <input type="date" id="date" required>
+                </div>
+                
+                <div class="form-group">
+                  <label for="paymentMethod">
+                    <i class="fas fa-credit-card"></i>
+                    Payment Method
+                  </label>
+                  <select id="paymentMethod" required>
+                    <option value="Cash">Cash</option>
+                    <option value="Credit Card">Credit Card</option>
+                    <option value="Debit Card">Debit Card</option>
+                    <option value="Bank Transfer">Bank Transfer</option>
+                    <option value="PayPal">PayPal</option>
+                  </select>
+                </div>
+                
+                <div class="form-group">
+                  <label for="notes">
+                    <i class="fas fa-sticky-note"></i>
+                    Notes (Optional)
+                  </label>
+                  <textarea id="notes" rows="3" placeholder="Add any additional notes..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                  <label class="checkbox">
+                    <input type="checkbox" id="recurring">
+                    <span>This is a recurring transaction</span>
+                  </label>
+                </div>
+                
+                <div class="form-actions">
+                  <button type="button" class="btn btn-secondary" onclick="window.location.href='/dashboard'">
+                    Cancel
+                  </button>
+                  <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Add Transaction
+                  </button>
+                </div>
+              </form>
+            </div>
+            
+            <div class="card quick-add">
+              <h3>Quick Add</h3>
+              <div class="quick-buttons">
+                <button class="quick-btn" data-desc="Coffee" data-amount="5" data-category="Food">
+                  ☕ Coffee $5
+                </button>
+                <button class="quick-btn" data-desc="Lunch" data-amount="15" data-category="Food">
+                  🍽️ Lunch $15
+                </button>
+                <button class="quick-btn" data-desc="Gas" data-amount="50" data-category="Transportation">
+                  ⛽ Gas $50
+                </button>
+                <button class="quick-btn" data-desc="Groceries" data-amount="100" data-category="Food">
+                  🛒 Groceries $100
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="stats-sidebar">
+            <div class="card">
+              <h3>Monthly Overview</h3>
+              <div class="stats-list">
+                <div class="stat-item">
+                  <span class="stat-label">Income</span>
+                  <span class="stat-value income" id="sidebarIncome">$0.00</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-label">Expenses</span>
+                  <span class="stat-value expense" id="sidebarExpenses">$0.00</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-label">Balance</span>
+                  <span class="stat-value" id="sidebarBalance">$0.00</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-label">Transactions</span>
+                  <span class="stat-value" id="sidebarCount">0</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="card">
+              <h3>Recent Transactions</h3>
+              <div class="mini-transactions" id="miniTransactions">
+                <p class="loading">Loading...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  
+  <script src="/js/common.js"></script>
+  <script src="/js/add-transaction.js"></script>
+</body>
+</html>

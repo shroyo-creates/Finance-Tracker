@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Finance Tracker</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <i class="fas fa-wallet"></i>
+          <h2>Finance Tracker</h2>
+        </div>
+        <button class="sidebar-toggle" id="sidebarToggle">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <a href="/dashboard" class="nav-item active">
+          <i class="fas fa-home"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="/transactions" class="nav-item">
+          <i class="fas fa-exchange-alt"></i>
+          <span>Transactions</span>
+        </a>
+        <a href="/add-transaction" class="nav-item">
+          <i class="fas fa-plus-circle"></i>
+          <span>Add Transaction</span>
+        </a>
+        <a href="/profile" class="nav-item">
+          <i class="fas fa-user"></i>
+          <span>Profile</span>
+        </a>
+        <a href="/settings" class="nav-item">
+          <i class="fas fa-cog"></i>
+          <span>Settings</span>
+        </a>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <button class="btn btn-outline" id="logoutBtn">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+    
+    <main class="main-content">
+      <header class="top-bar">
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <i class="fas fa-bars"></i>
+        </button>
+        <h1>Dashboard</h1>
+        <div class="user-info">
+          <span id="userName">User</span>
+          <div class="avatar">
+            <i class="fas fa-user"></i>
+          </div>
+        </div>
+      </header>
+      
+      <div class="content">
+        <div class="overview-cards">
+          <div class="card overview-card">
+            <div class="card-icon balance">
+              <i class="fas fa-wallet"></i>
+            </div>
+            <div class="card-content">
+              <h3>Total Balance</h3>
+              <p class="amount" id="totalBalance">$0.00</p>
+              <span class="trend positive"><i class="fas fa-arrow-up"></i> 12.5%</span>
+            </div>
+          </div>
+          
+          <div class="card overview-card">
+            <div class="card-icon income">
+              <i class="fas fa-arrow-down"></i>
+            </div>
+            <div class="card-content">
+              <h3>Monthly Income</h3>
+              <p class="amount" id="monthlyIncome">$0.00</p>
+              <span class="trend positive"><i class="fas fa-arrow-up"></i> 8.2%</span>
+            </div>
+          </div>
+          
+          <div class="card overview-card">
+            <div class="card-icon expense">
+              <i class="fas fa-arrow-up"></i>
+            </div>
+            <div class="card-content">
+              <h3>Monthly Expenses</h3>
+              <p class="amount" id="monthlyExpenses">$0.00</p>
+              <span class="trend negative"><i class="fas fa-arrow-down"></i> 3.1%</span>
+            </div>
+          </div>
+          
+          <div class="card overview-card">
+            <div class="card-icon savings">
+              <i class="fas fa-piggy-bank"></i>
+            </div>
+            <div class="card-content">
+              <h3>Savings Goal</h3>
+              <p class="amount" id="savingsGoal">$0.00</p>
+              <div class="progress-bar">
+                <div class="progress" id="savingsProgress" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="charts-row">
+          <div class="card chart-card">
+            <div class="card-header">
+              <h3>Income vs Expenses</h3>
+              <select id="chartPeriod">
+                <option value="6">Last 6 Months</option>
+                <option value="12">Last 12 Months</option>
+              </select>
+            </div>
+            <canvas id="incomeExpenseChart"></canvas>
+          </div>
+          
+          <div class="card chart-card">
+            <div class="card-header">
+              <h3>Spending by Category</h3>
+            </div>
+            <canvas id="categoryChart"></canvas>
+          </div>
+        </div>
+        
+        <div class="card transactions-card">
+          <div class="card-header">
+            <h3>Recent Transactions</h3>
+            <a href="/transactions" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+          </div>
+          <div class="transactions-list" id="recentTransactions">
+            <p class="loading">Loading transactions...</p>
+          </div>
+        </div>
+        
+        <div class="quick-actions">
+          <a href="/add-transaction" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add Transaction
+          </a>
+          <button class="btn btn-secondary" onclick="window.print()">
+            <i class="fas fa-download"></i> Export Report
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+  
+  <script src="/js/common.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
